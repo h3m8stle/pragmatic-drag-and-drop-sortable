@@ -32,7 +32,9 @@ jobs:
       - name: Check that the tag is the version of the package
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./packages/sortable/package.json').version")"
       - run: bun install --frozen-lockfile
-      - run: npm publish --access public
+      - run: bun run build
+      # It is published once a maintainer approves it on npm, with 2FA
+      - run: npm stage publish --access public
         working-directory: packages/sortable
       - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
         env:
