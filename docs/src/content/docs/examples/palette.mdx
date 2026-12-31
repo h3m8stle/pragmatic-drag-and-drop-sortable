@@ -1,0 +1,24 @@
+---
+title: Palette
+description: Paint colors in a grid.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">Paint colors in a grid. Change the number of columns, and keep dragging.</div>
+
+<Demo
+  id="palette"
+  title="Palette"
+  height={640}
+
+files={["palette/PaletteExample", "shared/Sortable", "shared/SortableItem"]}
+mark={["Sortable", "reorder"]}
+/>
+
+## Good to know
+
+- Nothing tells the package about the columns. The grid is measured when a drag starts.
+
+Related: [Layouts](../../guides/layouts/)

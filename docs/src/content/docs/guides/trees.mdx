@@ -1,0 +1,45 @@
+---
+title: Trees
+description: Move an item with everything below it, and change its depth.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  A tree is a flat list where every item has a depth. Drag a page up or down to move it, and
+  sideways to put it below another page.
+</div>
+
+<Demo
+  id="pages"
+  title="Pages"
+  height={560}
+  files={["pages/PagesExample"]}
+  mark={["getDraggedItems", "onSort", "previews"]}
+/>
+
+## Move the subpages too
+
+Return everything below the dragged item from `getDraggedItems`, like for [a selection](../multiple-items/).
+
+## Find the new depth
+
+The pointer tells which depth the user wants, but not every depth is possible. An item can be at most one level
+deeper than the item above it, and not less deep than the item below it. `getTreeDepth` finds the closest one:
+
+```ts
+import { getTreeDepth } from "pragmatic-drag-and-drop-sortable/util/get-tree-depth";
+
+const depth = getTreeDepth({
+  // Depths of the list, without the dragged items
+  depths,
+  finishIndex,
+  // What the user wants, from how far the pointer moved sideways
+  depth: startDepth + Math.round(distance / INDENT),
+});
+```
+
+## Show it during the drag
+
+`onSort` is called while the item moves. It receives the `previews`, the elements that follow the pointer. Indent
+them there, so that people see the new depth before they drop.

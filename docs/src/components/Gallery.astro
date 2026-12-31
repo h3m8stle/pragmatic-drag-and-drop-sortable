@@ -1,0 +1,63 @@
+---
+import { base, examples } from "../data";
+import Sketch from "./Sketch.astro";
+---
+
+<ul class="gallery not-content">
+  {examples.map(({ id, name, text }) => (
+    <li>
+      <a href={`${base}/examples/${id}/`}>
+        <Sketch id={id} />
+        <span class="name">{name}</span>
+        <span class="text">{text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+    gap: 1.75rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 36rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 0.875rem;
+    }
+  }
+
+  a {
+    display: block;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  a :global(.sketch) {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 10px;
+    transition: border-color 150ms;
+  }
+
+  a:hover :global(.sketch) {
+    border-color: var(--sl-color-accent);
+  }
+
+  .name {
+    display: block;
+    font-weight: 600;
+  }
+
+  .text {
+    display: block;
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+    color: var(--sl-color-gray-3);
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+title: Route
+description: Stops of a bus line that wrap onto the next row.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  Stops of a bus line that wrap onto the next row. The first and last stop stay where they are.
+</div>
+
+<Demo
+  id="route"
+  title="Route"
+  height={300}
+
+files={["route/RouteExample", "shared/Sortable", "shared/SortableItem"]}
+mark={["getIsPinned"]}
+/>
+
+## Good to know
+
+- Every stop has its own width, so moving one can change where the rows break. The browser is asked where everything would go.
+
+Related: [Layouts](../../guides/layouts/)

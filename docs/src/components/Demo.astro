@@ -1,0 +1,273 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import { base, type ExampleId } from "../data";
+
+interface Props {
+  id: ExampleId;
+  title: string;
+  /** Height until the example is loaded. It grows with the content, unless `isFixed` is set */
+  height?: number;
+  isFixed?: boolean;
+  /** Paths in `examples/{vue,react}/src`, without the extension */
+  files?: string[];
+  /** Text to highlight in the code */
+  mark?: string[];
+}
+
+const { id, title, height = 420, isFixed = false, files = [], mark = [] } = Astro.props;
+
+const sources = import.meta.glob<string>("../../../examples/{vue,react}/src/**/*.{vue,tsx}", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const frameworks = [
+  { name: "Vue", extension: "vue" },
+  { name: "React", extension: "tsx" },
+].map(({ name, extension }) => {
+  const folder = name.toLowerCase();
+  return {
+    name,
+    extension,
+    url: `${base}/demos/${folder}/index.html#${id}`,
+    files: files.map((file) => {
+      const path = `${folder}/src/${file}.${extension}`;
+      const code = sources[`../../../examples/${path}`];
+      if (!code) throw new Error(`There is no example at ${path}`);
+      return { name: `${file.split("/").at(-1)}.${extension}`, code: code.trimEnd() };
+    }),
+  };
+});
+---
+
+<sortable-demo class="not-content" data-fixed={isFixed ? "" : undefined}>
+  <div class="bar">
+    <div class="switch" role="group" aria-label="Framework">
+      {frameworks.map(({ name }, index) => (
+        <button type="button" data-framework={name} aria-pressed={String(index === 0)}>
+          {name}
+        </button>
+      ))}
+    </div>
+    <button type="button" class="tool" data-reset>
+      Reset
+    </button>
+    {frameworks.map(({ name, url }, index) => (
+      <a class="tool" data-for={name} hidden={index > 0} href={url} target="_blank" rel="noopener">
+        Open full page
+      </a>
+    ))}
+  </div>
+  {frameworks.map(({ name, url }, index) => (
+    <iframe
+      data-for={name}
+      data-src={url}
+      hidden={index > 0}
+      title={`${title}, with ${name}`}
+      style={`height: ${height}px`}
+    />
+  ))}
+  {files.length > 0 &&
+    frameworks.map(({ name, extension, files: shown }, index) => (
+      <div class="code" data-for={name} hidden={index > 0}>
+        <div class="files" role="group" aria-label="Files">
+          {shown.map((file, place) => (
+            <button type="button" data-file={place} aria-pressed={String(place === 0)}>
+              {file.name}
+            </button>
+          ))}
+        </div>
+        {shown.map((file, place) => (
+          <div class="source" data-source={place} hidden={place > 0}>
+            <Code code={file.code} lang={extension} mark={mark} frame="none" />
+          </div>
+        ))}
+      </div>
+    ))}
+</sortable-demo>
+
+<style>
+  sortable-demo {
+    display: block;
+    margin-block: 1.75rem;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .bar .switch {
+    margin-inline-end: auto;
+  }
+
+  .tool {
+    padding: 0.25rem 0.625rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    background: none;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .tool:hover {
+    color: var(--sl-color-white);
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    color-scheme: normal;
+  }
+
+  .code {
+    border-top: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
+  }
+
+  .files {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 1.125rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    scrollbar-width: none;
+  }
+
+  .files button {
+    flex: none;
+    padding: 0.625rem 0 0.5625rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    background: none;
+    cursor: pointer;
+  }
+
+  .files button:hover {
+    color: var(--sl-color-white);
+  }
+
+  .files button[aria-pressed="true"] {
+    border-color: var(--sl-color-accent);
+    font-weight: 550;
+    color: var(--sl-color-white);
+  }
+
+  .source {
+    max-height: 32rem;
+    overflow: auto;
+  }
+
+  .source :global(pre) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+</style>
+
+<script>
+  // The same key as the tabs of Starlight, so that both remember the framework
+  const storageKey = "starlight-synced-tabs__framework";
+  const root = document.documentElement;
+
+  class SortableDemo extends HTMLElement {
+    #frames = this.querySelectorAll<HTMLIFrameElement>("iframe");
+    #theme = new MutationObserver(() => this.#updateTheme());
+
+    connectedCallback() {
+      this.querySelectorAll<HTMLButtonElement>("[data-framework]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const name = button.dataset.framework!;
+          localStorage.setItem(storageKey, name);
+          document
+            .querySelectorAll<SortableDemo>("sortable-demo")
+            .forEach((demo) => demo.show(name));
+        }),
+      );
+      this.querySelector("[data-reset]")!.addEventListener("click", () =>
+        this.querySelector<HTMLIFrameElement>(
+          "iframe:not([hidden])",
+        )!.contentWindow!.location.reload(),
+      );
+      this.querySelectorAll<HTMLElement>(".code").forEach((code) => {
+        const buttons = code.querySelectorAll<HTMLButtonElement>("[data-file]");
+        buttons.forEach((button) =>
+          button.addEventListener("click", () => {
+            buttons.forEach((other) => (other.ariaPressed = String(other === button)));
+            code.querySelectorAll<HTMLElement>("[data-source]").forEach((source) => {
+              source.hidden = source.dataset.source !== button.dataset.file;
+            });
+          }),
+        );
+      });
+      this.#frames.forEach((frame) => {
+        frame.addEventListener("load", () => {
+          this.#updateTheme();
+          this.#followHeight(frame);
+        });
+      });
+      this.#theme.observe(root, { attributeFilter: ["data-theme"] });
+
+      const stored = localStorage.getItem(storageKey);
+      this.show(stored === "React" ? "React" : "Vue");
+    }
+
+    disconnectedCallback() {
+      this.#theme.disconnect();
+    }
+
+    show(name: string) {
+      this.querySelectorAll<HTMLElement>("[data-for]").forEach((element) => {
+        element.hidden = element.dataset.for !== name;
+      });
+      this.querySelectorAll<HTMLButtonElement>("[data-framework]").forEach((button) => {
+        button.ariaPressed = String(button.dataset.framework === name);
+      });
+      // Only the visible one is loaded
+      const frame = this.querySelector<HTMLIFrameElement>("iframe:not([hidden])")!;
+      if (!frame.getAttribute("src")) frame.src = frame.dataset.src!;
+    }
+
+    /** The demos follow the theme of this page, instead of only that of the system. */
+    #updateTheme() {
+      this.#frames.forEach((frame) => {
+        const frameRoot = frame.contentDocument?.documentElement;
+        if (frameRoot) frameRoot.style.colorScheme = root.dataset.theme ?? "";
+      });
+    }
+
+    #followHeight(frame: HTMLIFrameElement) {
+      const app = frame.contentDocument?.querySelector<HTMLElement>("#app");
+      if (this.dataset.fixed !== undefined || !app) return;
+      let width = 0;
+      let height = 0;
+      new ResizeObserver(() => {
+        // Lists change their height during a drag, the page should not move then
+        if (app.offsetWidth !== width) height = 0;
+        width = app.offsetWidth;
+        height = Math.max(height, app.offsetHeight);
+        if (height) frame.style.height = `${height}px`;
+      }).observe(app);
+    }
+  }
+  customElements.define("sortable-demo", SortableDemo);
+</script>

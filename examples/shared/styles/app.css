@@ -44,3 +44,30 @@
     padding: 0 16px;
   }
 }
+
+/* In the documentation: the same background as the frame around it, and less space */
+[data-embedded] {
+  --bar-height: 0px;
+  --ground: light-dark(#f1f5f3, #181f1c);
+  --lane: light-dark(#e1e8e4, #202825);
+}
+
+[data-embedded] .app {
+  min-height: 0;
+}
+
+[data-embedded] .app-bar {
+  display: none;
+}
+
+[data-embedded] h1 {
+  font-size: 1.27rem;
+}
+
+[data-embedded] :is(.page-narrow, .palette-page, .agenda-page) {
+  padding: 28px 24px 36px;
+}
+
+[data-embedded] .board-intro {
+  padding: 20px 24px 16px;
+}

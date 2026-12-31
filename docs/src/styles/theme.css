@@ -1,0 +1,241 @@
+@import "@fontsource-variable/hanken-grotesk";
+
+/* The same colors and font as the examples */
+:root {
+  --sl-font: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --sl-sidebar-width: 16.5rem;
+  --sl-content-width: 46rem;
+
+  --sl-color-white: #edf2ef;
+  --sl-color-gray-1: #dfe6e2;
+  --sl-color-gray-2: #bcc8c2;
+  --sl-color-gray-3: #93a29b;
+  --sl-color-gray-4: #56645d;
+  --sl-color-gray-5: #323d38;
+  --sl-color-gray-6: #1c2320;
+  --sl-color-black: #111614;
+  --sl-color-accent-low: #15382c;
+  --sl-color-accent: #4fbf95;
+  --sl-color-accent-high: #a5e6cc;
+  --sl-color-text-accent: #6fd0aa;
+  --sl-color-hairline: #29332e;
+  --sl-color-hairline-light: #29332e;
+  --sl-color-hairline-shade: #29332e;
+  --sl-color-bg-nav: #111614;
+  --sl-color-bg-sidebar: #111614;
+
+  --panel: #181f1c;
+  --panel-item: #27302c;
+  --panel-shadow: 0 30px 60px -30px rgb(0 0 0 / 60%);
+  --item-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  --lift-shadow: 0 14px 30px rgb(0 0 0 / 55%);
+  --accent-fill: #6fd0aa;
+  --accent-fill-hover: #8bdcbb;
+  --on-accent: #0b1a14;
+  --sketch-item: #46544d;
+  --sketch-lane: #232c28;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: #16211c;
+  --sl-color-gray-1: #24312b;
+  --sl-color-gray-2: #3c4a43;
+  --sl-color-gray-3: #5a6962;
+  --sl-color-gray-4: #96a49d;
+  --sl-color-gray-5: #cbd5d0;
+  --sl-color-gray-6: #edf1ef;
+  --sl-color-gray-7: #f5f8f6;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #d8efe5;
+  --sl-color-accent: #0f7a59;
+  --sl-color-accent-high: #0a3d2d;
+  --sl-color-text-accent: #0f6b4f;
+  --sl-color-hairline: #dfe6e2;
+  --sl-color-hairline-light: #dfe6e2;
+  --sl-color-hairline-shade: #dfe6e2;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+
+  --panel: #f1f5f3;
+  --panel-item: #ffffff;
+  --panel-shadow: 0 30px 60px -34px rgb(22 50 38 / 35%);
+  --item-shadow: 0 1px 2px rgb(22 33 28 / 14%);
+  --lift-shadow: 0 14px 30px rgb(22 33 28 / 24%);
+  --accent-fill: #0f6b4f;
+  --accent-fill-hover: #0c5740;
+  --on-accent: #ffffff;
+  --sketch-item: #c3cfc9;
+  --sketch-lane: #e1e8e4;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Examples and the API need more space, and have no table of contents */
+:root:not([data-has-toc])[data-has-sidebar] {
+  --sl-content-width: 66rem;
+}
+
+.site-title {
+  gap: 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--sl-color-white);
+}
+
+.site-title img {
+  width: 24px;
+  height: 24px;
+}
+
+.content-panel + .content-panel {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.content-panel h1 {
+  font-size: clamp(1.875rem, 1.6rem + 1vw, 2.375rem);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content :is(h2, h3) {
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  font-size: 0.9375rem;
+}
+
+.sl-markdown-content td:first-child code:not(:where(.not-content *)) {
+  white-space: nowrap;
+}
+
+.sl-markdown-content h2 code:not(:where(.not-content *)) {
+  padding: 0;
+  font-size: 0.875em;
+  background: none;
+}
+
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+  border-radius: 4px;
+}
+
+/* The first paragraph introduces the page */
+.lead {
+  max-width: 44rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--sl-color-gray-2);
+}
+
+/* Sidebar: quiet, with only the current page highlighted */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+  background: var(--sl-color-accent-low);
+}
+
+.pagination-links a {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* A control with a few options, used for layouts and frameworks */
+.switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--sl-color-gray-6);
+}
+
+:root[data-theme="light"] .switch {
+  background: #e1e8e4;
+}
+
+.switch button {
+  padding: 0.1875rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 550;
+  color: var(--sl-color-gray-3);
+  background: none;
+  cursor: pointer;
+}
+
+.switch button:hover {
+  color: var(--sl-color-white);
+}
+
+.switch button[aria-pressed="true"] {
+  color: var(--sl-color-white);
+  background: var(--panel-item);
+  box-shadow: var(--item-shadow);
+}
+
+/* Homepage */
+.home-section {
+  margin-top: 5rem;
+}
+
+.home-section > h2 {
+  margin: 0 0 0.5rem !important;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem) !important;
+  letter-spacing: -0.022em;
+}
+
+.home-section > p {
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.0625rem;
+  color: var(--sl-color-gray-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem 3rem;
+  margin: 1.5rem 0 0;
+}
+
+.facts dt {
+  margin-bottom: 0.25rem;
+  font-weight: 650;
+  color: var(--sl-color-white);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+/* Highlighted names in code */
+.expressive-code .ec-line mark {
+  background: var(--sl-color-accent-low);
+}
+
+.expressive-code .ec-line mark::before {
+  border-color: transparent;
+}

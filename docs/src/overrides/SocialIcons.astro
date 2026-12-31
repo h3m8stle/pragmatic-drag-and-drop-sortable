@@ -1,0 +1,44 @@
+---
+import Default from "@astrojs/starlight/components/SocialIcons.astro";
+import { base } from "../data";
+
+const links = [
+  {
+    name: "Docs",
+    href: `${base}/getting-started/`,
+    matches: /getting-started|how-it-works|guides/,
+  },
+  { name: "Examples", href: `${base}/examples/`, matches: /\/examples\// },
+  { name: "API", href: `${base}/api/`, matches: /\/api\// },
+];
+const { pathname } = Astro.url;
+---
+
+<nav class="site-links" aria-label="Site">
+  {links.map(({ name, href, matches }) => (
+    <a href={href} data-active={matches.test(pathname) ? "" : undefined}>
+      {name}
+    </a>
+  ))}
+</nav>
+<Default />
+
+<style>
+  .site-links {
+    display: flex;
+    gap: 1.375rem;
+    margin-inline-end: 0.5rem;
+  }
+
+  a {
+    font-size: var(--sl-text-sm);
+    font-weight: 550;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[data-active] {
+    color: var(--sl-color-white);
+  }
+</style>

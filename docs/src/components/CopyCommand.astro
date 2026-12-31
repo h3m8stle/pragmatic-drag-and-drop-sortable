@@ -1,0 +1,56 @@
+---
+const command = "npm install pragmatic-drag-and-drop-sortable";
+---
+
+<copy-command class="not-content" data-command={command}>
+  <code>{command}</code>
+  <button type="button">Copy</button>
+</copy-command>
+
+<style>
+  copy-command {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.3125rem 0.3125rem 0.3125rem 0.9375rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 9px;
+    background: var(--panel);
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    scrollbar-width: none;
+    color: var(--sl-color-white);
+  }
+
+  button {
+    min-width: 4.25rem;
+    padding: 0.3125rem 0.625rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    font-weight: 550;
+    color: var(--sl-color-white);
+    background: var(--panel-item);
+    box-shadow: var(--item-shadow);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("copy-command").forEach((element) => {
+    const button = element.querySelector("button")!;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(element.dataset.command!);
+      button.textContent = "Copied";
+      setTimeout(() => (button.textContent = "Copy"), 1600);
+    });
+  });
+</script>

@@ -1,0 +1,50 @@
+---
+title: Layouts
+description: Columns, rows, grids and wrapping items work without configuration.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  Style your list with CSS as you like. The package looks at where the items are when a drag starts,
+  and works out the rest.
+</div>
+
+<Demo id="route" title="Route" height={300} />
+
+## Set the layout yourself
+
+You rarely need to. It helps when a list has too few items to tell, such as a virtual row with only one item.
+
+```ts
+sortableForElements({ element: list, layout: "horizontal", onReorder });
+```
+
+| `layout`       | For                                                                                 |
+| -------------- | ----------------------------------------------------------------------------------- |
+| `"vertical"`   | One column. Items can have different heights                                        |
+| `"horizontal"` | One row. Items can have different widths                                            |
+| `"grid"`       | Rows and columns, with items of the same size                                       |
+| `"flow"`       | Anything else in a flex or grid container: tags that wrap, or items that span cells |
+
+:::caution
+`"flow"` asks the browser for every possible position when a drag starts. That gets slow with more than about
+100 items.
+:::
+
+## Keep items in place
+
+The first and last stop above can't be moved, and nothing can be dropped before or after them. That takes two
+settings:
+
+```ts
+draggable({ element: stop, canDrag: () => !isTerminal });
+
+sortableForElements({
+  element: route,
+  getIsPinned: ({ element }) => element.hasAttribute("data-terminal"),
+  onReorder,
+});
+```
+
+`canDrag` prevents that the item itself is dragged. `getIsPinned` prevents that others move past it.

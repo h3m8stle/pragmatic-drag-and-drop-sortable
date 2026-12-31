@@ -1,10 +1,10 @@
 # Sortable for Pragmatic drag and drop
 
-An add-on for [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/)
+A community package for [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/)
 that sorts lists, grids, boards, tables and trees while dragging, with examples for Vue and React.
 The other items make room for the dragged one, like in dnd-kit.
 
-**[How to use the add-on](packages/sortable/README.md)**
+**[Documentation and live examples](https://h3m8stle.github.io/pragmatic-drag-and-drop-sortable/)**
 
 ## Examples
 
@@ -31,17 +31,20 @@ All of them also work with the keyboard. Board, Agenda, On call and Reports also
 
 | Folder                           |                                                               |
 | -------------------------------- | ------------------------------------------------------------- |
-| `packages/sortable`              | The add-on. It has no framework specific code                 |
+| `packages/sortable`              | The package. It has no framework specific code                |
 | `examples/vue`, `examples/react` | The same examples for both frameworks                         |
 | `examples/shared`                | Data and styles of the examples                               |
 | `e2e`                            | Drags for real in a browser, in both versions of the examples |
+| `docs`                           | The documentation, made with Starlight                        |
 
 ## Development
 
 | Command                  |                                                                                  |
 | ------------------------ | -------------------------------------------------------------------------------- |
-| `bun run build`          | Build the add-on to `packages/sortable/dist`                                     |
+| `bun run build`          | Build the package to `packages/sortable/dist`                                    |
 | `bun run build:examples` | Build both versions of the examples                                              |
+| `bun run dev:docs`       | Documentation, with the examples in it                                           |
+| `bun run build:docs`     | Build the documentation to `docs/dist`                                           |
 | `bun run lint`           | Oxlint                                                                           |
 | `bun run format`         | Oxfmt                                                                            |
 | `bun run typecheck`      |                                                                                  |

@@ -1,0 +1,74 @@
+---
+title: Sortable for Pragmatic drag and drop
+description: Sort lists, grids, boards, tables and trees while dragging. Works with Vue, React, or no framework.
+template: splash
+editUrl: false
+hero:
+  title: Drag an item. The rest makes room.
+  tagline: Sortable lists, grids, boards, tables and trees for Pragmatic drag and drop. One function, for Vue, React or no framework at all.
+---
+
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import Gallery from "../../components/Gallery.astro";
+import vueList from "../../snippets/List.vue?raw";
+import react from "../../snippets/List.tsx?raw";
+import vanilla from "../../snippets/list.ts?raw";
+
+<section class="home-section">
+
+## Start from an example
+
+Every example runs in Vue and React, with its source next to it.
+
+<Gallery />
+
+</section>
+
+<section class="home-section">
+
+## You keep your data, it tells you what moved
+
+Items stay regular draggables. Their container gets one call, and reports the change once, after the drop.
+
+<Tabs syncKey="framework">
+  <TabItem label="Vue">
+    <Code code={vueList} lang="vue" title="List.vue" mark={["sortableForElements", "onReorder"]} />
+  </TabItem>
+  <TabItem label="React">
+    <Code code={react} lang="tsx" title="List.tsx" mark={["sortableForElements", "onReorder"]} />
+  </TabItem>
+  <TabItem label="No framework">
+    <Code code={vanilla} lang="ts" title="list.ts" mark={["sortableForElements", "onReorder"]} />
+  </TabItem>
+</Tabs>
+
+</section>
+
+<section class="home-section">
+
+## Made for real interfaces
+
+<dl class="facts not-content">
+  <div>
+    <dt>No layout to configure</dt>
+    <dd>Columns, rows, grids and wrapping items are recognized when a drag starts.</dd>
+  </div>
+  <div>
+    <dt>Works without a pointer</dt>
+    <dd>Move items with the arrow keys or from a menu. Changes are announced to screen readers.</dd>
+  </div>
+  <div>
+    <dt>Nothing renders while you drag</dt>
+    <dd>Items are shifted with CSS. Your framework only updates once, after the drop.</dd>
+  </div>
+  <div>
+    <dt>Fits in with what you have</dt>
+    <dd>Your other draggables, drop targets and auto scroll keep working next to it.</dd>
+  </div>
+</dl>
+
+</section>
+
+<p class="home-section">
+  Pragmatic Sortable is a community package, and not an official Atlassian package.
+</p>

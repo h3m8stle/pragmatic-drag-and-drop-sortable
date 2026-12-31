@@ -1,0 +1,24 @@
+---
+title: Reports
+description: A list with 10,000 reports.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">A list with 10,000 reports. Only the visible ones are in the page.</div>
+
+<Demo
+  id="reports"
+  title="Reports"
+  height={560}
+  isFixed
+  files={["reports/ReportsExample", "shared/Sortable", "shared/SortableItem"]}
+  mark={["virtual", "getCount", "getRect", "getIndex"]}
+/>
+
+## Good to know
+
+- Hold a report near the edge to scroll. It works over the whole length of the list.
+
+Related: [Virtual lists](../../guides/virtual-lists/)

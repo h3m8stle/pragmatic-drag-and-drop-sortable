@@ -1,0 +1,40 @@
+---
+title: Move from a menu
+description: Actions such as "Move to top", for everyone who can't or doesn't want to drag.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  A menu is the easiest way to move an item far, and it works with every device and screen reader.
+  Open the menu at the end of a row to try it.
+</div>
+
+<Demo id="on-call" title="On call" height={440} files={["shared/MoveMenu"]} />
+
+## Move an item
+
+```ts
+import { moveSortableItem } from "pragmatic-drag-and-drop-sortable/move-sortable-item";
+
+moveToTopButton.addEventListener("click", () => {
+  menu.hidePopover();
+  moveSortableItem({ item: card, finishIndex: 0 });
+});
+```
+
+The item slides to its new position, and `onReorder` is called as if it was dragged. Screen readers announce the
+change.
+
+Close the menu first. Its button gets the focus back then, and keeps it when the item moves.
+
+## Move to another list
+
+```ts
+const isMoved = moveSortableItem({ item: card, destination: doneColumn, finishIndex: 0 });
+```
+
+It returns `false` when the item can't go there, for example because `canDrop` refuses it.
+
+Atlassian [recommends](https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines) such
+a menu for everything that can be dragged.

@@ -1,0 +1,97 @@
+---
+title: Getting started
+description: Install the package and sort a first list with Vue, React or plain TypeScript.
+---
+
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import vanilla from "../../snippets/list.ts?raw";
+import vueList from "../../snippets/List.vue?raw";
+import vueItem from "../../snippets/ListItem.vue?raw";
+import react from "../../snippets/List.tsx?raw";
+
+<div class="lead">
+  By the end of this page you have a list that can be sorted by dragging, in the framework of your
+  choice.
+</div>
+
+## Install
+
+<Tabs syncKey="package-manager">
+  <TabItem label="npm">
+
+```sh
+npm install pragmatic-drag-and-drop-sortable @atlaskit/pragmatic-drag-and-drop
+```
+
+  </TabItem>
+  <TabItem label="pnpm">
+
+```sh
+pnpm add pragmatic-drag-and-drop-sortable @atlaskit/pragmatic-drag-and-drop
+```
+
+  </TabItem>
+  <TabItem label="bun">
+
+```sh
+bun add pragmatic-drag-and-drop-sortable @atlaskit/pragmatic-drag-and-drop
+```
+
+  </TabItem>
+</Tabs>
+
+Your project needs a bundler, such as Vite or webpack.
+
+## Sort a first list
+
+Two things are needed. Every item is a `draggable()` of Pragmatic drag and drop, and their container is a
+`sortableForElements()`. When an item was dropped, `onReorder` tells you where it came from and where it goes.
+
+<Tabs syncKey="framework">
+  <TabItem label="Vue">
+    <Code code={vueList} lang="vue" title="List.vue" />
+    <Code code={vueItem} lang="vue" title="ListItem.vue" />
+  </TabItem>
+  <TabItem label="React">
+    <Code code={react} lang="tsx" title="List.tsx" />
+  </TabItem>
+  <TabItem label="No framework">
+    <Code code={vanilla} lang="ts" title="list.ts" />
+  </TabItem>
+</Tabs>
+
+That's all. The list already animates, supports different heights, and works as a grid if you style it as one.
+
+## Avoid these mistakes
+
+**Items that are not direct children.** Only the direct children of the container are sorted. If you need an
+extra element around an item, make that one the draggable.
+
+**React without `flushSync()`.** The new order has to be in the DOM before the next paint, otherwise the item
+is back in its old place for a moment. Vue does this by itself.
+
+**A second drop target on the container.** The sortable already is one. Pass `onDragEnter`, `getData` and the
+other arguments of `dropTargetForElements()` to it instead.
+
+## Scroll while dragging
+
+Long lists need to scroll when an item is dragged to their edge. Pragmatic drag and drop has a package for that:
+
+```sh
+npm install @atlaskit/pragmatic-drag-and-drop-auto-scroll
+```
+
+```ts
+import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
+
+combine(
+  sortableForElements({ element: list, onReorder }),
+  autoScrollForElements({ element: list }),
+);
+```
+
+## Where to go from here
+
+- More than one list? [Sort across lists](../guides/multiple-lists/)
+- Make it work for everyone: [Keyboard](../guides/keyboard/) and [Move from a menu](../guides/move-menu/)
+- Change how a dragged item looks: [Styling](../guides/styling/)

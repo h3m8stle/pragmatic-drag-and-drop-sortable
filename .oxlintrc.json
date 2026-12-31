@@ -9,11 +9,11 @@
   "rules": {
     // Data is never mutated, so items have to be copied
     "oxc/no-map-spread": "off",
-    // `toSorted()` is not in the ES2022 that the add-on is built for
+    // `toSorted()` is not in the ES2022 that the package is built for
     "unicorn/no-array-sort": "off",
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
   },
-  "ignorePatterns": ["**/dist"],
+  "ignorePatterns": ["**/dist", "docs/public/demos", "**/.astro"],
   "overrides": [
     {
       "files": ["examples/react/**"],

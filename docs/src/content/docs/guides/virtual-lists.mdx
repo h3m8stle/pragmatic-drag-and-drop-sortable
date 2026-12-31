@@ -1,0 +1,47 @@
+---
+title: Virtual lists
+description: Sort thousands of items while only the visible ones are rendered.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  This list has 10,000 reports, and only the visible ones are in the page. Items that don't exist
+  can't be measured, so you tell the package where they would be.
+</div>
+
+<Demo
+  id="reports"
+  title="Reports"
+  height={520}
+  isFixed
+  files={["reports/ReportsExample"]}
+  mark={["virtual", "getCount", "getRect", "getIndex"]}
+/>
+
+## Describe the list
+
+```ts
+sortableForElements({
+  element: list,
+  virtual: {
+    getCount: () => data.length,
+    getRect: (index) => ({ x: 0, y: index * 44, width: list.clientWidth, height: 43 }),
+    getIndex: (element) => Number(element.dataset.index),
+  },
+  onReorder,
+});
+```
+
+| Function            | Returns                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `getCount()`        | How many items there are, with those that are not rendered              |
+| `getRect(index)`    | Position and size of any item, relative to the content of the container |
+| `getIndex(element)` | The index of a rendered item                                            |
+
+Your virtualization library knows all three.
+
+## Keep the dragged item
+
+The dragged item can be removed while it is out of view. The exception is the keyboard: the item has the focus,
+and the focus is lost when it is removed. Keep it rendered, like the example does.

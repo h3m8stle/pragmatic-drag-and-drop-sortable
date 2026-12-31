@@ -1,0 +1,192 @@
+---
+const items = [
+  { name: "Passport", count: 1 },
+  { name: "Rain jacket", count: 1 },
+  { name: "Camera", count: 1 },
+  { name: "Socks", count: 5 },
+  { name: "Phone charger", count: 2 },
+  { name: "Map", count: 1 },
+  { name: "Sunscreen", count: 1 },
+  { name: "Book", count: 2 },
+  { name: "Snacks", count: 6 },
+];
+const layouts = [
+  { id: "list", name: "List" },
+  { id: "grid", name: "Grid" },
+  { id: "wrap", name: "Wrap" },
+];
+---
+
+<sortable-playground class="not-content">
+  <div class="bar">
+    <span id="playground-label">Packing list</span>
+    <div class="switch" role="group" aria-label="Layout">
+      {layouts.map(({ id, name }) => (
+        <button type="button" data-layout={id} aria-pressed={String(id === "grid")}>
+          {name}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="stage">
+    <ul class="grid" aria-labelledby="playground-label">
+      {items.map(({ name, count }) => (
+        <li tabindex="0" aria-label={name} data-layout="grid">
+          <span>{name}</span>
+          <span class="count">{count}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <output class="call" aria-live="off">
+    Drag an item, or focus it and press Space
+  </output>
+</sortable-playground>
+
+<style>
+  sortable-playground {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--panel-shadow);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 0.75rem 0.625rem 1.125rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  .stage {
+    height: 22.25rem;
+    padding: 0.375rem 1.125rem 1.125rem;
+  }
+
+  ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 6.375rem;
+  }
+
+  .wrap {
+    flex-wrap: wrap;
+  }
+
+  /* The preview is not in the list, so items know the layout themselves */
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    padding: 0.3125rem 0.875rem;
+    border-radius: 8px;
+    font-size: var(--sl-text-sm);
+    font-weight: 550;
+    line-height: 1.5;
+    list-style: none;
+    color: var(--sl-color-white);
+    background: var(--panel-item);
+    box-shadow: var(--item-shadow);
+    cursor: grab;
+    user-select: none;
+  }
+
+  li[data-layout="grid"] {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+    color: var(--sl-color-gray-3);
+  }
+
+  li[data-layout="grid"] .count {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sl-color-text-accent);
+  }
+
+  li:global([data-sortable-placeholder]) {
+    opacity: 0;
+  }
+
+  li:global([data-sortable-preview]) {
+    box-shadow: var(--lift-shadow);
+  }
+
+  .call {
+    padding: 0.625rem 1.125rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--sl-color-gray-3);
+  }
+</style>
+
+<script>
+  import { draggable } from "@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter";
+  import { sortableForElements } from "pragmatic-drag-and-drop-sortable/element";
+  import { sortableKeyboardForElements } from "pragmatic-drag-and-drop-sortable/keyboard";
+
+  class SortablePlayground extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector("ul")!;
+      const call = this.querySelector("output")!;
+      const items = () => Array.from(list.children) as HTMLElement[];
+
+      items().forEach((element) => draggable({ element }));
+      // There is no `layout` here, it is found out when a drag starts
+      sortableForElements({
+        element: list,
+        onReorder: ({ source, startIndex, finishIndex }) => {
+          source.element.remove();
+          list.insertBefore(source.element, list.children[finishIndex] ?? null);
+          call.textContent = `onReorder({ startIndex: ${startIndex}, finishIndex: ${finishIndex} })`;
+        },
+      });
+      sortableKeyboardForElements({ element: list });
+
+      const buttons = this.querySelectorAll<HTMLButtonElement>("button[data-layout]");
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const before = items().map((item) => item.getBoundingClientRect());
+          buttons.forEach((other) => (other.ariaPressed = String(other === button)));
+          list.className = button.dataset.layout!;
+          items().forEach((item) => (item.dataset.layout = button.dataset.layout));
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          items().forEach((item, index) => {
+            const { left, top } = item.getBoundingClientRect();
+            const from = `${before[index].left - left}px ${before[index].top - top}px`;
+            item.animate({ translate: [from, "0 0"] }, { duration: 280, easing: "ease" });
+          });
+        });
+      });
+    }
+  }
+  customElements.define("sortable-playground", SortablePlayground);
+</script>

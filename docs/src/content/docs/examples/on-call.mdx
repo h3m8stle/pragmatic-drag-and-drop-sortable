@@ -1,0 +1,27 @@
+---
+title: On call
+description: Rows of a table.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  Rows of a table. They keep the width of their columns while they are dragged.
+</div>
+
+<Demo
+  id="on-call"
+  title="On call"
+  height={440}
+
+files={["on-call/OnCallExample", "shared/MoveMenu", "shared/Sortable", "shared/SortableItem"]}
+mark={["tbody", "MoveMenu"]}
+/>
+
+## Good to know
+
+- The `<tbody>` is the sortable, and the rows are its items.
+- Every row has a menu, for people who can't or don't want to drag.
+
+Related: [Move from a menu](../../guides/move-menu/)

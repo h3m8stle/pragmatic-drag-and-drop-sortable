@@ -1,0 +1,28 @@
+---
+title: Agenda
+description: The topics of a meeting, with different heights.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  The topics of a meeting, with different heights. Drag them by their handle, or move them with the
+  keyboard.
+</div>
+
+<Demo
+  id="agenda"
+  title="Agenda"
+  height={560}
+
+files={["agenda/AgendaExample", "shared/DragHandle", "shared/Sortable", "shared/SortableItem"]}
+mark={["DragHandle", "Sortable", "reorder"]}
+/>
+
+## Good to know
+
+- Text in the topics can still be selected, because only the handle can be dragged.
+- The times are calculated from the order, so they are right after every drop.
+
+Related: [Keyboard](../../guides/keyboard/), [Move from a menu](../../guides/move-menu/)

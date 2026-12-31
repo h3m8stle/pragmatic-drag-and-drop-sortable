@@ -1,0 +1,63 @@
+---
+title: Sort across lists
+description: Move or copy items from one list to another, and set limits.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  A list only accepts its own items at first. Tell it what else is welcome, and what to do when
+  something arrives.
+</div>
+
+<Demo id="board" title="Board" height={640} isFixed />
+
+## Accept items of other lists
+
+Give your items some data, so that lists can recognize them. Then use `canDrop` to accept them, and `onInsert`
+to update your data.
+
+```ts
+draggable({ element: card, getInitialData: () => ({ type: "card", columnId }) });
+
+sortableForElements({
+  element: column,
+  canDrop: ({ source }) => source.data.type === "card",
+  // Moved within this column
+  onReorder: ({ startIndex, finishIndex }) => {},
+  // Arrived from another column
+  onInsert: ({ source, startIndex, finishIndex }) => {
+    moveCard({
+      from: source.data.columnId,
+      startIndex,
+      to: columnId,
+      finishIndex,
+    });
+  },
+});
+```
+
+`onInsert` is only called on the list that receives the item. Update both lists there.
+
+:::tip
+Give empty lists a `min-height`. Without it, there is nothing to drop on.
+:::
+
+## Limit how many items fit
+
+`canDrop` is checked during the drag, so it can refuse items when a list is full:
+
+```ts
+canDrop: ({ source }) => source.data.columnId === columnId || cards.length < limit,
+```
+
+## Copy instead of move
+
+Return `"copy"` from `getDropEffect`, and the original stays where it is. Fields from this toolbox are copied,
+and fields in the form are moved:
+
+<Demo id="form" title="Form" height={560} />
+
+```ts
+getDropEffect: ({ source }) => (source.data.type === "tool" ? "copy" : "move"),
+```

@@ -3,6 +3,6 @@ import { defaultClientConditions, defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [vue()],
-  // Use the source of the add-on, so that it doesn't have to be built first
+  // Use the source of the package, so that it doesn't have to be built first
   resolve: { conditions: ["pragmatic-sortable-source", ...defaultClientConditions] },
 });

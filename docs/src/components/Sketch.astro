@@ -1,0 +1,137 @@
+---
+import type { ExampleId } from "../data";
+
+/** A small drawing of an example. The highlighted shape is the one that is dragged. */
+type Shape = [x: number, y: number, width: number, height: number, kind?: "lane" | "gap" | "lift"];
+
+const sketches: Record<ExampleId, Shape[]> = {
+  board: [
+    [14, 12, 40, 76, "lane"],
+    [60, 12, 40, 76, "lane"],
+    [106, 12, 40, 76, "lane"],
+    [18, 17, 32, 16],
+    [18, 37, 32, 22],
+    [18, 63, 32, 14],
+    [64, 17, 32, 20],
+    [64, 41, 32, 16, "gap"],
+    [64, 61, 32, 16],
+    [110, 17, 32, 14],
+    [72, 45, 32, 16, "lift"],
+  ],
+  agenda: [
+    [30, 12, 100, 12],
+    [30, 28, 100, 22],
+    [30, 54, 100, 14, "gap"],
+    [30, 72, 100, 16],
+    [38, 58, 100, 14, "lift"],
+  ],
+  palette: [
+    [26, 12, 32, 22],
+    [64, 12, 32, 22],
+    [102, 12, 32, 22],
+    [26, 40, 32, 22],
+    [64, 40, 32, 22, "gap"],
+    [102, 40, 32, 22],
+    [26, 68, 32, 22],
+    [64, 68, 32, 22],
+    [73, 46, 32, 22, "lift"],
+  ],
+  route: [
+    [20, 18, 34, 16],
+    [60, 18, 24, 16],
+    [90, 18, 48, 16],
+    [20, 42, 46, 16],
+    [72, 42, 36, 16, "gap"],
+    [114, 42, 24, 16],
+    [20, 66, 28, 16],
+    [54, 66, 40, 16],
+    [80, 47, 36, 16, "lift"],
+  ],
+  form: [
+    [14, 12, 42, 76, "lane"],
+    [19, 18, 32, 12],
+    [19, 34, 32, 12],
+    [19, 50, 32, 12],
+    [66, 12, 80, 18],
+    [66, 34, 80, 18, "gap"],
+    [66, 56, 80, 18],
+    [58, 38, 80, 18, "lift"],
+  ],
+  "on-call": [
+    [18, 14, 34, 10],
+    [56, 14, 44, 10],
+    [104, 14, 38, 10],
+    [18, 30, 34, 10],
+    [56, 30, 44, 10],
+    [104, 30, 38, 10],
+    [18, 46, 124, 10, "gap"],
+    [18, 62, 34, 10],
+    [56, 62, 44, 10],
+    [104, 62, 38, 10],
+    [18, 78, 34, 10],
+    [56, 78, 44, 10],
+    [104, 78, 38, 10],
+    [25, 50, 124, 11, "lift"],
+  ],
+  pages: [
+    [24, 14, 92, 11],
+    [38, 29, 92, 11],
+    [38, 44, 92, 11, "gap"],
+    [24, 59, 92, 11],
+    [38, 74, 92, 11],
+    [46, 48, 92, 11, "lift"],
+  ],
+  reports: [
+    [26, -4, 100, 11],
+    [26, 11, 100, 11],
+    [26, 26, 100, 11],
+    [26, 41, 100, 11, "gap"],
+    [26, 56, 100, 11],
+    [26, 71, 100, 11],
+    [26, 86, 100, 11],
+    [26, 101, 100, 11],
+    [134, 10, 4, 80, "lane"],
+    [134, 24, 4, 14],
+    [33, 45, 100, 11, "lift"],
+  ],
+};
+
+const { id } = Astro.props as { id: ExampleId };
+---
+
+<svg class="sketch" viewBox="0 0 160 100" aria-hidden="true">
+  {sketches[id].map(([x, y, width, height, kind = "item"]) => (
+    <rect {x} {y} {width} {height} rx={kind === "lane" && width > 10 ? 5 : 3} class={kind} />
+  ))}
+</svg>
+
+<style>
+  .sketch {
+    display: block;
+    width: 100%;
+    background: var(--panel);
+  }
+
+  .item {
+    fill: var(--sketch-item);
+  }
+
+  .lane {
+    fill: var(--sketch-lane);
+  }
+
+  .gap {
+    fill: none;
+    stroke: var(--sl-color-gray-4);
+    stroke-dasharray: 3 3;
+  }
+
+  .lift {
+    fill: var(--sl-color-accent);
+    transition: translate 200ms ease;
+  }
+
+  :global(a:hover) > .sketch .lift {
+    translate: -8px -4px;
+  }
+</style>

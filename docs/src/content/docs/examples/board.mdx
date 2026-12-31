@@ -1,0 +1,34 @@
+---
+title: Board
+description: A board for a team.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  A board for a team. Drag cards between columns, or drag a column by its title. Hold Ctrl, ⌘ or
+  Shift and click to select several cards.
+</div>
+
+<Demo
+  id="board"
+  title="Board"
+  height={680}
+  isFixed
+  files={[
+    "board/BoardColumn",
+    "board/BoardExample",
+    "board/BoardCard",
+    "shared/Sortable",
+    "shared/SortableItem",
+  ]}
+  mark={["canDrop", "getDraggedItems", "getPreviewLayout", "onInsert"]}
+/>
+
+## Good to know
+
+- The columns are a sortable, and so is every column. The data of the items keeps cards and columns apart.
+- “In review” has a limit. `canDrop` refuses cards when the column is full.
+
+Related: [Sort across lists](../../guides/multiple-lists/), [Drag a selection](../../guides/multiple-items/)

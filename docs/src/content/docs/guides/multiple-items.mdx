@@ -1,0 +1,40 @@
+---
+title: Drag a selection
+description: Move several items at once, next to each other or as a stack.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  Hold Ctrl, ⌘ or Shift and click a few cards. Then drag one of them, and the others come along.
+</div>
+
+<Demo id="board" title="Board" height={640} isFixed />
+
+## Say what moves along
+
+Return all elements that move from `getDraggedItems`. They have to be in the same list. How items are selected is
+up to you.
+
+```ts
+import { reorderMany } from "pragmatic-drag-and-drop-sortable/util/reorder-many";
+
+sortableForElements({
+  element: list,
+  getDraggedItems: ({ element }) => (isSelected(element) ? getSelectedElements() : [element]),
+  onReorder: ({ startIndexes, finishIndex }) => {
+    setData(reorderMany({ list: data, startIndexes, finishIndex }));
+  },
+});
+```
+
+`finishIndex` is the position in the list **without** the dragged items. `reorderMany` takes care of that.
+
+## Show them as a stack
+
+By default, items are dragged next to each other. A large selection covers a lot of the page that way. Return
+`"stacked"` to show a stack with the number of items, which comes apart when it is dropped.
+
+```ts
+getPreviewLayout: ({ count }) => (count > 2 ? "stacked" : "expanded"),
+```

@@ -1,0 +1,67 @@
+---
+title: Keyboard
+description: Move items with the arrow keys, with announcements for screen readers.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  Not everyone can drag. Press Tab until a handle in this list has the focus, then Space, and use
+  the arrow keys.
+</div>
+
+<Demo id="agenda" title="Agenda" height={560} />
+
+## Add it to a list
+
+Use the same element as for `sortableForElements()`. The same callbacks are called, so there is nothing else to
+update.
+
+```ts
+import { sortableKeyboardForElements } from "pragmatic-drag-and-drop-sortable/keyboard";
+
+combine(
+  sortableForElements({ element: list, onReorder }),
+  sortableKeyboardForElements({ element: list }),
+);
+```
+
+| Key                                  | Action                        |
+| ------------------------------------ | ----------------------------- |
+| <kbd>Space</kbd> or <kbd>Enter</kbd> | Pick up the item, and drop it |
+| Arrow keys                           | Move it, also to other lists  |
+| <kbd>Escape</kbd>                    | Put it back                   |
+
+Items need a `tabindex`, otherwise they can't have the focus.
+
+## Use drag handles
+
+With handles, it is the handle that has the focus. Tell the package which element counts:
+
+```ts
+canLift: ({ element, target }) => target === element.querySelector("[data-handle]"),
+```
+
+## Announce changes
+
+Screen readers say what has changed, such as "Moved Demo from position 2 to position 4 of 6". Give items and lists
+an `aria-label` to have good names in there.
+
+The text is in English. Use `getAnnouncement` for other languages:
+
+```ts
+getAnnouncement: ({ type, position, count }) =>
+  type === "cancel" ? "Annulé" : `Position ${position} sur ${count}`,
+```
+
+## Pass the data of the items
+
+Does your `canDrop` look at `source.data`? Then return the same data as in the `getInitialData` of your
+`draggable()`:
+
+```ts
+sortableKeyboardForElements({
+  element: column,
+  getInitialData: ({ element }) => ({ type: "card", cardId: element.dataset.id }),
+});
+```

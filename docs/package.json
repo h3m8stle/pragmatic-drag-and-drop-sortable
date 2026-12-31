@@ -1,0 +1,21 @@
+{
+  "name": "@repo/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demos": "bun run demo:vue && bun run demo:react",
+    "demo:vue": "bun run --cwd ../examples/vue build --base ./ --outDir ../../docs/public/demos/vue --emptyOutDir",
+    "demo:react": "bun run --cwd ../examples/react build --base ./ --outDir ../../docs/public/demos/react --emptyOutDir",
+    "dev": "bun run demos && astro dev",
+    "build": "bun run demos && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.4",
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.2",
+    "@fontsource-variable/hanken-grotesk": "^5.0.0",
+    "astro": "^7.5.5",
+    "pragmatic-drag-and-drop-sortable": "workspace:*"
+  }
+}

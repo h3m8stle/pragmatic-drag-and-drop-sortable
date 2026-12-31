@@ -1,0 +1,26 @@
+---
+title: Pages
+description: The pages of a wiki.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  The pages of a wiki. Subpages move along, and dragging sideways changes the depth.
+</div>
+
+<Demo
+  id="pages"
+  title="Pages"
+  height={560}
+
+files={["pages/PagesExample", "shared/Sortable", "shared/SortableItem"]}
+mark={["getDraggedItems", "onSort", "previews"]}
+/>
+
+## Good to know
+
+- The preview is indented during the drag, so the new depth is visible before the drop.
+
+Related: [Trees](../../guides/trees/)

@@ -1,0 +1,26 @@
+---
+title: Form
+description: A form builder.
+tableOfContents: false
+---
+
+import Demo from "../../../components/Demo.astro";
+
+<div class="lead">
+  A form builder. Fields are copied from the toolbox, and can be sorted in the form.
+</div>
+
+<Demo
+  id="form"
+  title="Form"
+  height={560}
+
+files={["form/FormExample", "shared/Sortable", "shared/SortableItem"]}
+mark={["getDropEffect", "onInsert", "canDrop"]}
+/>
+
+## Good to know
+
+- The toolbox is a sortable that doesn't accept anything, so its fields never change.
+
+Related: [Sort across lists](../../guides/multiple-lists/)
