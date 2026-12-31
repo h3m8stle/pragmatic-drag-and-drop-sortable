@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    // Data is never mutated, so items have to be copied
+    "oxc/no-map-spread": "off",
+    // `toSorted()` is not in the ES2022 that the add-on is built for
+    "unicorn/no-array-sort": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  },
+  "ignorePatterns": ["**/dist"],
+  "overrides": [
+    {
+      "files": ["examples/react/**"],
+      "plugins": ["react", "jsx-a11y"],
+      "rules": {
+        "react/react-in-jsx-scope": "off",
+        // Firefox doesn't start a drag from a `<button>`
+        "jsx-a11y/prefer-tag-over-role": "off"
+      }
+    },
+    { "files": ["examples/vue/**"], "plugins": ["vue"] },
+    {
+      "files": ["e2e/**"],
+      // The steps of a test have to happen one after the other
+      "rules": { "eslint/no-await-in-loop": "off" }
+    }
+  ]
+}

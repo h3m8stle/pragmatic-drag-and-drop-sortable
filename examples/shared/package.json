@@ -1,0 +1,15 @@
+{
+  "name": "@examples/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles/*": "./styles/*",
+    "./data/*": "./data/*.ts",
+    "./item-data": "./item-data.ts",
+    "./move-menu": "./move-menu.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.0.0",
+    "pragmatic-drag-and-drop-sortable": "workspace:*"
+  }
+}

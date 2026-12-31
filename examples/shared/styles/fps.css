@@ -1,0 +1,7 @@
+.fps {
+  min-width: 6ch;
+  font-size: 0.87rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-soft);
+}

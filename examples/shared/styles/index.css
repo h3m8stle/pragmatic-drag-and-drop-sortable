@@ -1,0 +1,17 @@
+@import "@fontsource-variable/hanken-grotesk";
+@import "./base.css";
+@import "./app.css";
+@import "./drag-handle.css";
+@import "./avatar.css";
+@import "./move-menu.css";
+@import "./fps.css";
+@import "./board.css";
+@import "./board-column.css";
+@import "./board-card.css";
+@import "./agenda.css";
+@import "./palette.css";
+@import "./route.css";
+@import "./form.css";
+@import "./on-call.css";
+@import "./pages.css";
+@import "./reports.css";

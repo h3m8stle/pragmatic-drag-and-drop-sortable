@@ -1,0 +1,79 @@
+.agenda-page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.agenda-when {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 24px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.agenda-topic {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px 14px 6px;
+  background: var(--surface);
+}
+
+.agenda-topic[data-sortable-preview] {
+  border-radius: 8px;
+}
+
+.agenda-handle {
+  margin-right: -8px;
+}
+
+.agenda-time {
+  width: 5ch;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+
+.agenda-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.agenda-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.agenda-notes {
+  max-width: 48ch;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.agenda-minutes {
+  font-size: 0.87rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 600px) {
+  .agenda-page {
+    padding: 24px 16px 48px;
+  }
+
+  .agenda-topic {
+    gap: 10px;
+  }
+}

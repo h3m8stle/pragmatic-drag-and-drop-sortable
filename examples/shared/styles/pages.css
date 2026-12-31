@@ -1,0 +1,30 @@
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 480px;
+  margin-top: 24px;
+}
+
+.pages-item {
+  padding-left: calc(var(--depth) * var(--indent));
+}
+
+.pages-item[data-sortable-preview] {
+  box-shadow: none !important;
+}
+
+.pages-row {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+
+.pages-row--top {
+  font-weight: 650;
+}
+
+[data-sortable-preview] .pages-row {
+  box-shadow: var(--lift-high);
+}

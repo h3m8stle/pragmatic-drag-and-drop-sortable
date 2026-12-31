@@ -1,0 +1,69 @@
+{
+  "name": "pragmatic-drag-and-drop-sortable",
+  "version": "0.1.0",
+  "description": "An add-on for Pragmatic drag and drop that sorts lists, grids, boards, tables and trees while dragging",
+  "keywords": [
+    "drag-and-drop",
+    "grid",
+    "kanban",
+    "list",
+    "pragmatic-drag-and-drop",
+    "reorder",
+    "sortable",
+    "tree"
+  ],
+  "homepage": "https://github.com/h3m8stle/pragmatic-drag-and-drop-sortable#readme",
+  "bugs": "https://github.com/h3m8stle/pragmatic-drag-and-drop-sortable/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h3m8stle/pragmatic-drag-and-drop-sortable.git",
+    "directory": "packages/sortable"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./element": {
+      "pragmatic-sortable-source": "./src/entry-point/element.ts",
+      "types": "./dist/entry-point/element.d.ts",
+      "default": "./dist/entry-point/element.js"
+    },
+    "./keyboard": {
+      "pragmatic-sortable-source": "./src/entry-point/keyboard.ts",
+      "types": "./dist/entry-point/keyboard.d.ts",
+      "default": "./dist/entry-point/keyboard.js"
+    },
+    "./util/reorder-many": {
+      "pragmatic-sortable-source": "./src/entry-point/util/reorder-many.ts",
+      "types": "./dist/entry-point/util/reorder-many.d.ts",
+      "default": "./dist/entry-point/util/reorder-many.js"
+    },
+    "./util/get-tree-depth": {
+      "pragmatic-sortable-source": "./src/entry-point/util/get-tree-depth.ts",
+      "types": "./dist/entry-point/util/get-tree-depth.d.ts",
+      "default": "./dist/entry-point/util/get-tree-depth.js"
+    },
+    "./move-sortable-item": {
+      "pragmatic-sortable-source": "./src/entry-point/move-sortable-item.ts",
+      "types": "./dist/entry-point/move-sortable-item.d.ts",
+      "default": "./dist/entry-point/move-sortable-item.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.2",
+    "@atlaskit/pragmatic-drag-and-drop-live-region": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}

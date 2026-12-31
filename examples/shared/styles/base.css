@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#e3e9e6, #111614);
+  --lane: light-dark(#d5ddd9, #1a211e);
+  --surface: light-dark(#ffffff, #27302c);
+  --line: light-dark(#cad4cf, #35403b);
+  --ink: light-dark(#16211c, #e7edea);
+  --ink-soft: light-dark(#52615a, #9caba4);
+  --accent: light-dark(#0f6b4f, #6fd0aa);
+  --lift: 0 1px 2px light-dark(rgb(22 33 28 / 12%), rgb(0 0 0 / 40%));
+  --lift-high: 0 14px 30px light-dark(rgb(22 33 28 / 24%), rgb(0 0 0 / 55%));
+
+  --bar-height: 48px;
+
+  font-family: "Hanken Grotesk Variable", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-handle],
+[draggable="true"]:not(:has([data-handle])) {
+  cursor: grab;
+  user-select: none;
+}
+
+/* Shared by the examples that are a single page of content */
+.page-narrow {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.page-hint {
+  margin-top: 4px;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 600px) {
+  .page-narrow {
+    padding: 24px 16px 48px;
+  }
+}
+
+/* The gap that the other items make is enough to show where an item will go */
+[data-sortable-placeholder] {
+  opacity: 0;
+}
+
+/* On the corner of a stack of previews */
+[data-sortable-count] {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  font-size: 0.87rem;
+  font-weight: 650;
+  color: var(--ground);
+  background: var(--accent);
+  transition: opacity 200ms;
+}
+
+[data-sortable-preview] {
+  /* Cards and columns have their own shadow, with a more specific selector */
+  box-shadow: var(--lift-high) !important;
+}
