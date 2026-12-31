@@ -1,6 +1,6 @@
 {
   "name": "pragmatic-drag-and-drop-sortable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A community package for Pragmatic drag and drop that sorts lists, grids, boards, tables and trees while dragging",
   "keywords": [
     "drag-and-drop",
