@@ -613,6 +613,27 @@ const tests: Test[] = [
     },
   ],
   [
+    "pinned items stay in place when an item of another list is added",
+    fixture,
+    async (t) => {
+      const team = await t.box("#team");
+      await t.grab(item("guests", 0));
+      await t.hold([team.x + 20, team.y + 2]);
+      await t.dropWithoutJump("guests0", "#team");
+      assert.equal(await t.order("#team"), "team0 guests0 team1 team2");
+      const now = await t.box("#team");
+      await t.grab(item("guests", 0));
+      await t.hold([now.x + 20, now.y + now.height - 2]);
+      await t.dropWithoutJump("guests1", "#team");
+      assert.equal(await t.order("#team"), "team0 guests0 team1 guests1 team2");
+      assert.equal(await t.page.evaluate(() => window.moveItem("guests", 0, 0, "team")), true);
+      await t.page.waitForTimeout(350);
+      assert.equal(await t.order("#team"), "team0 guests2 guests0 team1 guests1 team2");
+      assert.equal(await t.order("#guests"), "");
+      await t.assertClean();
+    },
+  ],
+  [
     "copy: the original stays, and can be copied again",
     fixture,
     async (t) => {
@@ -765,6 +786,38 @@ const tests: Test[] = [
       await t.page.waitForTimeout(100);
       await t.assertClean();
       assert.equal(await t.order("#grid"), "1 2 3 4 0 5 6 7 8");
+    },
+  ],
+  [
+    "keyboard: Tab doesn't leave an item that is picked up",
+    fixture,
+    async (t) => {
+      const focused = () => t.page.evaluate(() => document.activeElement!.textContent);
+      await t.page.focus(item("events", 0));
+      for (const key of ["Space", "ArrowDown", "Tab"]) await t.page.keyboard.press(key);
+      assert.equal(await focused(), "0");
+      assert.equal(await t.page.locator("[data-sortable-preview]").count(), 1);
+      await t.page.keyboard.press("Space");
+      await t.page.waitForTimeout(350);
+      assert.equal(await t.order("#events"), "1 0 2 3");
+      await t.page.keyboard.press("Tab");
+      assert.equal(await focused(), "2");
+      await t.assertClean();
+    },
+  ],
+  [
+    "keyboard: several items move together, and the focused one keeps focus",
+    fixture,
+    async (t) => {
+      // Not the first one of the items that move
+      await t.page.focus(item("multi", 4));
+      await t.page.keyboard.press("Space");
+      assert.equal(await t.page.locator("[data-sortable-preview]").count(), 2);
+      for (const key of ["ArrowUp", "Space"]) await t.page.keyboard.press(key);
+      await t.page.waitForTimeout(350);
+      assert.equal(await t.order("#multi"), "0 2 1 4 3 5");
+      assert.equal(await t.page.evaluate(() => document.activeElement!.textContent), "4");
+      await t.assertClean();
     },
   ],
   [

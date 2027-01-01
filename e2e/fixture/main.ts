@@ -60,6 +60,12 @@ setup("pinned", undefined, {
   getIsPinned: ({ element }) => ["0", "4"].includes(element.textContent!),
 });
 
+// Items of another list stay between the pinned ones
+setup("guests", "team");
+setup("team", "team", {
+  getIsPinned: ({ element }) => ["team0", "team2"].includes(element.textContent!),
+});
+
 setup("tools", "form", { canDrop: () => false });
 setup("form", "form", {
   getDropEffect: ({ source }) => (source.element.parentElement === get("tools") ? "copy" : "move"),
