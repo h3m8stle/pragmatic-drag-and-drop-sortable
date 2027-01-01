@@ -1,7 +1,7 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
-const repository = "https://github.com/h3m8stle/pragmatic-drag-and-drop-sortable";
+import { repository } from "./src/repository.ts";
 
 export default defineConfig({
   site: "https://h3m8stle.github.io",

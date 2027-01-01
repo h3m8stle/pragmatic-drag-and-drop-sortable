@@ -1,6 +1,7 @@
 ---
 import { Code } from "@astrojs/starlight/components";
 import { base, type ExampleId } from "../data";
+import { repository } from "../repository";
 
 interface Props {
   /** Files is only shown in the guide for trees, it looks a lot like Pages */
@@ -28,10 +29,15 @@ const frameworks = [
   { name: "React", extension: "tsx" },
 ].map(({ name, extension }) => {
   const folder = name.toLowerCase();
+  const main = Object.keys(sources).find(
+    (path) => path.includes(`/${folder}/src/${id}/`) && path.endsWith(`Example.${extension}`),
+  );
+  if (!main) throw new Error(`There is no ${name} example for ${id}`);
   return {
     name,
     extension,
     url: `${base}/demos/${folder}/index.html#${id}`,
+    source: `${repository}/blob/main/${main.replace("../../../", "")}`,
     files: files.map((file) => {
       const path = `${folder}/src/${file}.${extension}`;
       const code = sources[`../../../examples/${path}`];
@@ -57,6 +63,18 @@ const frameworks = [
     {frameworks.map(({ name, url }, index) => (
       <a class="tool" data-for={name} hidden={index > 0} href={url} target="_blank" rel="noopener">
         Open full page
+      </a>
+    ))}
+    {frameworks.map(({ name, source }, index) => (
+      <a
+        class="tool"
+        data-for={name}
+        hidden={index > 0}
+        href={source}
+        target="_blank"
+        rel="noopener"
+      >
+        View on GitHub
       </a>
     ))}
   </div>
@@ -104,6 +122,7 @@ const frameworks = [
 
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
     padding: 0.5rem 0.625rem;
