@@ -838,6 +838,82 @@ const tests: Test[] = [
     },
   ],
   [
+    "not sticky: dropping outside cancels, and coming back does not",
+    fixture,
+    async (t) => {
+      const { x, y, height } = await t.box("#strict");
+      const outside: Point = [x + 35, y + height + 80];
+      await t.grab(item("strict", 0));
+      await t.hold(await t.center(item("strict", 4)));
+      await t.hold(outside);
+      await t.drop();
+      assert.equal(await t.order("#strict"), "0 1 2 3 4 5");
+      await t.assertClean();
+      const target = await t.center(item("strict", 4));
+      await t.grab(item("strict", 0));
+      await t.hold(outside);
+      await t.hold(target);
+      await t.drop();
+      assert.equal(await t.order("#strict"), "1 2 3 4 0 5");
+      await t.assertClean();
+    },
+  ],
+  [
+    "the preview of the browser is hidden",
+    fixture,
+    async (t) => {
+      await t.page.evaluate(() => {
+        const { setDragImage } = DataTransfer.prototype;
+        DataTransfer.prototype.setDragImage = function (image, x, y) {
+          const { naturalWidth, naturalHeight } = image as HTMLImageElement;
+          window.calls.push(`${image.tagName} ${naturalWidth}x${naturalHeight}`);
+          setDragImage.call(this, image, x, y);
+        };
+      });
+      await t.grab(item("grid", 0));
+      await t.hold(await t.center(item("grid", 1)), 2);
+      assert.deepEqual(await t.page.evaluate(() => window.calls), ["IMG 1x1"]);
+      assert.equal(await t.page.locator("[data-sortable-preview]").count(), 1);
+      await t.drop();
+    },
+  ],
+  [
+    "keyboard: shortcuts with a modifier are left alone",
+    fixture,
+    async (t) => {
+      const { keyboard } = t.page;
+      const previews = t.page.locator("[data-sortable-preview]");
+      const modifiers = ["Control", "Meta", "Alt"];
+      await t.page.focus(item("events", 0));
+      for (const modifier of modifiers) {
+        await keyboard.press(`${modifier}+Enter`);
+        assert.equal(await previews.count(), 0, `${modifier}+Enter picked it up`);
+      }
+      await keyboard.press("Enter");
+      assert.equal(await previews.count(), 1);
+      for (const modifier of modifiers) await keyboard.press(`${modifier}+ArrowDown`);
+      await keyboard.press("Enter");
+      await previews.waitFor({ state: "detached" });
+      assert.equal(await t.order("#events"), "0 1 2 3");
+      await t.assertClean();
+    },
+  ],
+  [
+    "warns when `sortableForElements()` is missing",
+    fixture,
+    async (t) => {
+      await t.page.focus(item("unsorted", 0));
+      await t.page.keyboard.press("Enter");
+      assert.match(t.problems.splice(0).join(), /needs a `sortableForElements\(\)`/);
+      assert.equal(await t.page.evaluate(() => window.moveItem("unsorted", 0, 0)), false);
+      assert.match(t.problems.splice(0).join(), /an item and a destination that are sortable/);
+      assert.equal(await t.page.evaluate(() => window.moveItem("events", 0, 0, "unsorted")), false);
+      assert.match(t.problems.splice(0).join(), /an item and a destination that are sortable/);
+      assert.equal(await t.order("#events"), "0 1 2 3");
+      await t.assertClean();
+    },
+  ],
+  [
     "warns about items that are not direct children",
     fixture,
     async (t) => {

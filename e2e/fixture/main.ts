@@ -147,6 +147,13 @@ setup("plain", undefined, {
   getDropEffect: undefined,
 });
 
+// Dropping an item outside of the list cancels the drag
+setup("strict", undefined, { getIsSticky: () => false });
+
+// Can't be sorted, because `sortableForElements()` is missing
+get("unsorted").innerHTML = `<div class="item" tabindex="0"><span>0</span></div>`;
+sortableKeyboardForElements({ element: get("unsorted") });
+
 // Keeps track of the callbacks
 const calls: string[] = [];
 const removeEvents = setup("events", undefined, {
