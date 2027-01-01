@@ -2,6 +2,7 @@ import { autoScrollWindowForElements } from "@atlaskit/pragmatic-drag-and-drop-a
 import { useEffect, useSyncExternalStore } from "react";
 import { AgendaExample } from "./agenda/AgendaExample";
 import { BoardExample } from "./board/BoardExample";
+import { FilesExample } from "./files/FilesExample";
 import { FormExample } from "./form/FormExample";
 import { OnCallExample } from "./on-call/OnCallExample";
 import { PagesExample } from "./pages/PagesExample";
@@ -18,6 +19,7 @@ const examples = {
   form: { name: "Form", Example: FormExample },
   "on-call": { name: "On call", Example: OnCallExample },
   pages: { name: "Pages", Example: PagesExample },
+  files: { name: "Files", Example: FilesExample },
   reports: { name: "Reports", Example: ReportsExample },
 };
 type ExampleId = keyof typeof examples;

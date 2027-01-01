@@ -43,3 +43,53 @@ const depth = getTreeDepth({
 
 `onSort` is called while the item moves. It receives the `previews`, the elements that follow the pointer. Indent
 them there, so that people see the new depth before they drop.
+
+## Nested data
+
+Your data can be nested, with `children` in every item. Flatten it to show it, and nest it again after a drop.
+Here, only folders can contain something:
+
+<Demo
+  id="files"
+  title="Files"
+  height={600}
+  files={["files/FilesExample"]}
+  mark={["flatten", "moveEntries"]}
+/>
+
+These two functions convert the data:
+
+```ts
+type Entry = { name: string; children?: Entry[] };
+type Row = { entry: Entry; depth: number };
+
+const flatten = (entries: Entry[], depth = 0): Row[] =>
+  entries.flatMap((entry) => [{ entry, depth }, ...flatten(entry.children ?? [], depth + 1)]);
+
+const nest = (rows: Row[]): Entry[] => {
+  const root: Entry[] = [];
+  // The list that entries of every depth are added to
+  const lists = [root];
+  for (const { entry, depth } of rows) {
+    const copy = entry.children ? { ...entry, children: [] } : entry;
+    lists[depth].push(copy);
+    if (copy.children) lists[depth + 1] = copy.children;
+  }
+  return root;
+};
+```
+
+## Items that can't have children
+
+Limit the depth that you pass to `getTreeDepth`. Here, only folders have `children`:
+
+```ts
+// The item above the new position, in the list without the dragged items
+const above = rest[finishIndex - 1];
+
+const depth = getTreeDepth({
+  depths: rest.map((row) => row.depth),
+  finishIndex,
+  depth: above && !above.entry.children ? Math.min(wanted, above.depth) : wanted,
+});
+```

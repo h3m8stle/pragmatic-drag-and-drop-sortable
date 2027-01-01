@@ -23,6 +23,7 @@ bun run dev:react
 | Form    | Copying items from a toolbox                                                                                    |
 | On call | Table rows                                                                                                      |
 | Pages   | A tree                                                                                                          |
+| Files   | A tree from nested data, where only folders can contain something                                               |
 | Reports | A virtual list with 10,000 items                                                                                |
 
 All of them also work with the keyboard. Board, Agenda, On call and Reports also have a menu to move items.

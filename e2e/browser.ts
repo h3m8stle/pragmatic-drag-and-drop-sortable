@@ -1044,6 +1044,57 @@ const tests: Test[] = [
     },
   ],
   [
+    "files: only folders can contain something",
+    "#files",
+    async (t) => {
+      const read = () =>
+        t.page.$$eval("main li", (all) =>
+          all.map(
+            (e) =>
+              `${(e as HTMLElement).style.getPropertyValue("--depth")} ${e.textContent!.trim()}`,
+          ),
+        );
+      const initial = await read();
+      // To the side, below an empty folder
+      const [x, y] = await t.center(row("Contacts"));
+      await t.grab(row("Contacts"));
+      await t.hold([x + 28, y]);
+      await t.drop();
+      assert.deepEqual(await read(), [...initial.slice(0, -1), "1 Contacts.txt"]);
+      // Below a file it can't go any deeper than that file
+      const [mapX, mapY] = await t.center(row("Network map"));
+      await t.grab(row("Network map"));
+      await t.hold([mapX + 200, mapY]);
+      await t.drop();
+      assert.equal((await read())[6], "2 Network map.png");
+      // A folder takes everything in it along, into another folder
+      const start = await t.center(row("Holidays"));
+      const target = await t.center(row("Photos"));
+      await t.grab(row("Holidays"));
+      // Four rows move, so the ones in between are four rows higher by then
+      await t.hold([
+        start[0],
+        target[1] - 3 * (target[1] - (await t.center(row("Network map")))[1]),
+      ]);
+      await t.drop();
+      assert.deepEqual(await read(), [
+        "0 Timetables",
+        "1 Weekdays.pdf",
+        "1 Weekend.pdf",
+        "0 Photos",
+        "1 Holidays",
+        "2 New Year.pdf",
+        "2 Summer.pdf",
+        "2 Network map.png",
+        "1 Depot.jpg",
+        "1 New bus.jpg",
+        "0 Archive",
+        "1 Contacts.txt",
+      ]);
+      await t.assertClean();
+    },
+  ],
+  [
     "form: copy a field type",
     "#form",
     async (t) => {

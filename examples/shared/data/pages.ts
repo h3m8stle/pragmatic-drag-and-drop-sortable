@@ -22,11 +22,11 @@ export const pages: Page[] = [
 ];
 
 /** The rows of a page and everything below it */
-export const getBranch = (list: Page[], row: HTMLElement) => {
+export const getBranch = (list: { depth: number }[], row: HTMLElement) => {
   const rows = Array.from(row.parentElement!.children) as HTMLElement[];
   const start = rows.indexOf(row);
   const { depth } = list[start];
-  const next = list.findIndex((page, index) => index > start && page.depth <= depth);
+  const next = list.findIndex((item, index) => index > start && item.depth <= depth);
   return rows.slice(start, next === -1 ? undefined : next);
 };
 

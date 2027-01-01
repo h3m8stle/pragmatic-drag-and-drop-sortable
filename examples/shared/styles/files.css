@@ -1,0 +1,52 @@
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 480px;
+  margin-top: 24px;
+}
+
+.files-item {
+  padding-left: calc(var(--depth) * var(--indent));
+}
+
+.files-item[data-sortable-preview] {
+  box-shadow: none !important;
+}
+
+.files-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+
+/* A sheet of paper, or a folder */
+.files-row::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 14px;
+  margin-inline: 2px 3px;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 2px;
+}
+
+.files-row--folder {
+  font-weight: 650;
+}
+
+.files-row--folder::before {
+  width: 16px;
+  height: 12px;
+  margin-inline: 0;
+  border: 0;
+  background: var(--accent);
+}
+
+[data-sortable-preview] .files-row {
+  box-shadow: var(--lift-high);
+}

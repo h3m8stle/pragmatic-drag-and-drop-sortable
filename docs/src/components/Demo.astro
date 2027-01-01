@@ -3,7 +3,8 @@ import { Code } from "@astrojs/starlight/components";
 import { base, type ExampleId } from "../data";
 
 interface Props {
-  id: ExampleId;
+  /** Files is only shown in the guide for trees, it looks a lot like Pages */
+  id: ExampleId | "files";
   title: string;
   /** Height until the example is loaded. It grows with the content, unless `isFixed` is set */
   height?: number;

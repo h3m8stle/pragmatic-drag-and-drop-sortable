@@ -3,6 +3,7 @@ import { autoScrollWindowForElements } from "@atlaskit/pragmatic-drag-and-drop-a
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import AgendaExample from "./agenda/AgendaExample.vue";
 import BoardExample from "./board/BoardExample.vue";
+import FilesExample from "./files/FilesExample.vue";
 import FormExample from "./form/FormExample.vue";
 import OnCallExample from "./on-call/OnCallExample.vue";
 import PagesExample from "./pages/PagesExample.vue";
@@ -19,6 +20,7 @@ const examples = {
   form: { name: "Form", component: FormExample },
   "on-call": { name: "On call", component: OnCallExample },
   pages: { name: "Pages", component: PagesExample },
+  files: { name: "Files", component: FilesExample },
   reports: { name: "Reports", component: ReportsExample },
 };
 type ExampleId = keyof typeof examples;
